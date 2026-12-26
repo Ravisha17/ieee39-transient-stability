@@ -1,0 +1,185 @@
+{
+ "file": "IEEE (1).csv",
+ "rows": 7605,
+ "cols": 120,
+ "label_checks": {
+  "G30_equals_1_minus_Stable": true,
+  "G31_equals_1_minus_Stable": true,
+  "G32_equals_1_minus_Stable": true,
+  "G33_equals_1_minus_Stable": true,
+  "G34_equals_1_minus_Stable": true,
+  "G35_equals_1_minus_Stable": true,
+  "G36_equals_1_minus_Stable": true,
+  "G37_equals_1_minus_Stable": true,
+  "G38_equals_1_minus_Stable": true,
+  "G39_equals_1_minus_Stable": true,
+  "G39_unstable_count": 0,
+  "G39_TSI_unique": [
+   100.0
+  ],
+  "unstable_rates": {
+   "Unstable_G30": 0.114,
+   "Unstable_G31": 0.25,
+   "Unstable_G32": 0.2389,
+   "Unstable_G33": 0.2827,
+   "Unstable_G34": 0.3666,
+   "Unstable_G35": 0.2884,
+   "Unstable_G36": 0.3465,
+   "Unstable_G37": 0.1847,
+   "Unstable_G38": 0.2259,
+   "Unstable_G39": 0.0,
+   "Unstable_ANY": 0.6701
+  }
+ },
+ "determinism": {
+  "GeneratorDispatch": {
+   "determined_by": [
+    "DispatchCategory"
+   ],
+   "rebuilt_exact": true
+  },
+  "TotalLoadMW": {
+   "determined_by": [
+    "LoadLevel"
+   ],
+   "rebuilt_max_abs_err": 9.094947017729282e-13
+  },
+  "FaultType": {
+   "determined_by": [
+    "ContingencyType"
+   ],
+   "rebuilt_exact": true
+  },
+  "PostFaultAction": {
+   "determined_by": [
+    "ContingencyType"
+   ],
+   "rebuilt_exact": true
+  },
+  "TripTime": {
+   "determined_by": [
+    "ContingencyType"
+   ],
+   "rebuilt_exact": true
+  },
+  "FaultDuration": {
+   "determined_by": [
+    "ContingencyType"
+   ],
+   "rebuilt_exact": true
+  },
+  "catalogue_matches_csv": true,
+  "ctype_matches_catalogue": true
+ },
+ "leakage_cols": [
+  "V1",
+  "V2",
+  "V3",
+  "V4",
+  "V5",
+  "V6",
+  "V7",
+  "V8",
+  "V9",
+  "V10",
+  "V11",
+  "V12",
+  "V13",
+  "V14",
+  "V15",
+  "V16",
+  "V17",
+  "V18",
+  "V19",
+  "V20",
+  "V21",
+  "V22",
+  "V23",
+  "V24",
+  "V25",
+  "V26",
+  "V27",
+  "V28",
+  "V29",
+  "V30",
+  "V31",
+  "V32",
+  "V33",
+  "V34",
+  "V35",
+  "V36",
+  "V37",
+  "V38",
+  "V39",
+  "Pg30",
+  "Pg31",
+  "Pg32",
+  "Pg33",
+  "Pg34",
+  "Pg35",
+  "Pg36",
+  "Pg37",
+  "Pg38",
+  "Pg39",
+  "Qg30",
+  "Qg31",
+  "Qg32",
+  "Qg33",
+  "Qg34",
+  "Qg35",
+  "Qg36",
+  "Qg37",
+  "Qg38",
+  "Qg39",
+  "RotorAng30_rel",
+  "RotorAng31_rel",
+  "RotorAng32_rel",
+  "RotorAng33_rel",
+  "RotorAng34_rel",
+  "RotorAng35_rel",
+  "RotorAng36_rel",
+  "RotorAng37_rel",
+  "RotorAng38_rel",
+  "RotorAng39_rel",
+  "SpdDev30",
+  "SpdDev31",
+  "SpdDev32",
+  "SpdDev33",
+  "SpdDev34",
+  "SpdDev35",
+  "SpdDev36",
+  "SpdDev37",
+  "SpdDev38",
+  "SpdDev39",
+  "MaxAngle_G30",
+  "MaxAngle_G31",
+  "MaxAngle_G32",
+  "MaxAngle_G33",
+  "MaxAngle_G34",
+  "MaxAngle_G35",
+  "MaxAngle_G36",
+  "MaxAngle_G37",
+  "MaxAngle_G38",
+  "MaxAngle_G39",
+  "TSI_G30",
+  "TSI_G31",
+  "TSI_G32",
+  "TSI_G33",
+  "TSI_G34",
+  "TSI_G35",
+  "TSI_G36",
+  "TSI_G37",
+  "TSI_G38",
+  "TSI_G39",
+  "Stable_G30",
+  "Stable_G31",
+  "Stable_G32",
+  "Stable_G33",
+  "Stable_G34",
+  "Stable_G35",
+  "Stable_G36",
+  "Stable_G37",
+  "Stable_G38",
+  "Stable_G39"
+ ]
+}

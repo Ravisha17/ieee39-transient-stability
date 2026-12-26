@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IEEE 39-Bus Transient Stability Predictor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b1426' stroke='%2322d3ee' stroke-width='3'/%3E%3Cpath d='M7 16c3-7 6-7 9 0s6 7 9 0' fill='none' stroke='%2322f08a' stroke-width='3'/%3E%3C/svg%3E">
+  <script>/* apply the saved theme before first paint (light is the default) */
+    try { if (localStorage.getItem("tsi.theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i></div>
+<div id="app">
+  <!-- ============================== HEADER ============================== -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" class="logo-ring"/>
+        <path d="M9 24c5-11 10-11 15 0s10 11 15 0" class="logo-wave"/>
+      </svg>
+      <div>
+        <h1 id="app-title">IEEE 39-Bus Transient Stability Predictor</h1>
+        <p class="subtitle">ML-based prediction using only operating condition &amp; contingency</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="assess" role="tab">Live assessment</button>
+      <button class="tab" data-view="info" role="tab">Model info</button>
+    </nav>
+    <div class="badges" id="metric-badges">
+      <span class="badge"><b>F1</b> <span data-metric="f1">0.956</span></span>
+      <span class="badge"><b>Recall</b> <span data-metric="recall">0.950</span></span>
+      <span class="badge"><b>ROC-AUC</b> <span data-metric="roc_auc">0.998</span></span>
+      <span class="server-pill" id="server-pill" title="Backend status"><i></i><span>connecting…</span></span>
+      <button class="theme-btn" id="theme-btn" title="Switch light / dark theme (T)" aria-label="Switch theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- ============================== ASSESSMENT VIEW ============================== -->
+  <main class="view active" id="view-assess">
+    <aside class="card inputs" id="inputs-panel">
+      <div class="card-title"><span class="step">1</span> Operating condition</div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="load-slider">Load level</label>
+          <div class="load-readout">
+            <input id="load-value" type="number" min="80" max="120" step="0.1" value="100" title="Type any load level between 80 and 120 %"
+              aria-label="Load level in percent"><small>%</small>
+            <span class="mw" id="load-mw">3850 MW</span></div>
+        </div>
+        <input type="range" id="load-slider" min="80" max="120" step="0.5" value="100" aria-label="Load level slider">
+        <div class="ticks" id="load-ticks"></div>
+        <p class="load-note" id="load-note"></p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label>Generation dispatch</label><span class="hint">pattern</span></div>
+        <div class="segmented" id="dispatch-group" role="radiogroup"></div>
+      </div>
+
+      <div class="card-title"><span class="step">2</span> Contingency</div>
+      <div class="field">
+        <div class="ctype-grid" id="ctype-group" role="radiogroup"></div>
+        <p class="ctype-desc" id="ctype-desc"></p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label for="loc-input">Location</label><span class="hint" id="loc-count"></span></div>
+        <div class="combo" id="loc-combo">
+          <input id="loc-input" type="text" autocomplete="off" spellcheck="false" placeholder="Search location…">
+          <button class="combo-caret" id="loc-caret" tabindex="-1" aria-label="Show locations">▾</button>
+          <ul class="combo-list" id="loc-list" role="listbox"></ul>
+        </div>
+        <p class="hint small">Tip: click a line, load bus or generator on the diagram.</p>
+      </div>
+
+      <div class="presets" id="presets">
+        <div class="presets-head">Demo scenarios</div>
+        <div class="preset-grid">
+          <button class="preset" data-s="90|D5|LINE_TRIP|LINE_17_27_1" title="Line 17–27 fault at 90 % load, dispatch D5"><i class="dot stable"></i>Tipping point · 90 %</button>
+          <button class="preset" data-s="95|D5|LINE_TRIP|LINE_17_27_1" title="Same fault, only 5 % more load"><i class="dot unstable"></i>Tipping point · 95 %</button>
+          <button class="preset" data-s="100|D1|LINE_TRIP|LINE_15_16_1" title="Line 15–16 fault, 100 % load, dispatch D1"><i class="dot stable"></i>Dispatch D1</button>
+          <button class="preset" data-s="100|D3|LINE_TRIP|LINE_15_16_1" title="Same fault and load, dispatch D3"><i class="dot unstable"></i>Dispatch D3</button>
+          <button class="preset" data-s="85|D5|LINE_TRIP|LINE_21_22_1" title="Partial instability: only the generators near the fault"><i class="dot unstable"></i>Partial · Line 21–22</button>
+          <button class="preset" data-s="110|D3|LINE_TRIP|LINE_3_4_1" title="Heavy case: high load + line fault"><i class="dot unstable"></i>Heavy · 110 % L3–4</button>
+        </div>
+      </div>
+
+      <button class="run-btn" id="run-btn"><span class="run-glow"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        Run Stability Assessment</button>
+      <div class="btn-row">
+        <button class="ghost-btn" id="random-btn" title="Random scenario (R)">🎲 Random scenario</button>
+        <button class="ghost-btn" id="reset-btn" title="Reset inputs">↺ Reset</button>
+      </div>
+    </aside>
+
+    <section class="card diagram-card">
+      <div class="diagram-head">
+        <div>
+          <div class="card-title plain">IEEE 39-bus New England system</div>
+          <div class="scenario-chip" id="scenario-chip"></div>
+        </div>
+        <div class="legend">
+          <div class="legend-row">
+            <span><i class="dot stable"></i>Stable</span>
+            <span><i class="dot marginal"></i>Marginal</span>
+            <span><i class="dot unstable"></i>Unstable</span>
+            <span><svg class="legend-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Contingency</span>
+          </div>
+          <div class="legend-row">
+            <span><i class="gen-sw"></i>Generator</span>
+            <span><i class="sw line"></i>Line</span>
+            <span><i class="sw tf"></i>Transformer</span>
+            <span><i class="sw loadb"></i>Load bus</span>
+          </div>
+        </div>
+      </div>
+      <div class="diagram-wrap" id="diagram-wrap">
+        <svg id="grid-svg" role="img" aria-label="IEEE 39-bus one-line diagram" viewBox="0 0 1180 860"><text class="connecting" x="590" y="430" text-anchor="middle">Connecting to the prediction server…</text></svg>
+        <div class="tooltip" id="tooltip"></div>
+      </div>
+      <div class="diagram-foot">
+        <div class="last-result" id="last-result">No assessment yet – choose a scenario and press <kbd>Enter</kbd>.</div>
+        <div class="shortcuts"><kbd>Enter</kbd> run · <kbd>R</kbd> random · <kbd>P</kbd> presentation · <kbd>T</kbd> theme · <kbd>Esc</kbd> close</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== MODEL INFO VIEW ============================== -->
+  <main class="view" id="view-info">
+    <div class="info-scroll">
+      <section class="kpi-row" id="kpi-row"></section>
+      <section class="info-grid">
+        <div class="card">
+          <div class="card-title plain">How the prediction is made</div>
+          <div class="pipeline" id="pipeline"></div>
+          <p class="info-text" id="fusion-text"></p>
+        </div>
+        <div class="card">
+          <div class="card-title plain">Per-generator results on the hold-out test set <span class="hint" id="test-n"></span></div>
+          <div class="table-wrap"><table class="metrics-table" id="metrics-table"></table></div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-title plain">Explainability &amp; evaluation plots <span class="hint">click to enlarge</span></div>
+        <div class="plot-grid" id="plot-grid"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ============================== LOADING OVERLAY ============================== -->
+<div class="overlay" id="loading" aria-hidden="true">
+  <div class="loader">
+    <div class="radar"><div class="sweep"></div><svg viewBox="0 0 100 40"><path id="loader-wave" d="M0 20 Q12.5 0 25 20 T50 20 T75 20 T100 20"/></svg></div>
+    <div class="loader-title">Analysing transient stability…</div>
+    <ul class="loader-steps" id="loader-steps">
+      <li>Building topology features</li>
+      <li>Running ensemble models (LightGBM · XGBoost · CatBoost)</li>
+      <li>Fusing decisions &amp; applying thresholds</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================== RESULT MODAL ============================== -->
+<div class="modal-backdrop" id="modal" aria-hidden="true">
+  <div class="modal" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <header class="modal-head">
+      <div>
+        <h2 id="modal-title">Stability assessment result</h2>
+        <div class="modal-scenario" id="modal-scenario"></div>
+      </div>
+      <button class="icon-btn" id="modal-x" aria-label="Close">✕</button>
+    </header>
+    <div class="modal-body">
+      <section class="m-card overall" id="overall-card">
+        <div class="m-title">Overall system stability</div>
+        <svg class="big-gauge" id="big-gauge" viewBox="0 0 300 175" width="300" height="175" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="status-banner" id="status-banner"></div>
+        <div class="status-sub" id="status-sub"></div>
+      </section>
+      <section class="m-card gens">
+        <div class="m-title">Generator-wise instability probability <span class="hint">tick = decision threshold</span></div>
+        <div class="gauge-grid" id="gauge-grid"></div>
+        <div class="ref-note">G39 is the reference machine (rotor-angle reference) – always stable, so it is not predicted.</div>
+      </section>
+      <section class="m-card risk">
+        <div class="m-title">Generators sorted by risk</div>
+        <div class="bars" id="risk-bars"></div>
+      </section>
+      <section class="m-card truth" id="truth-card">
+        <div class="m-title">Comparison with the simulation
+          <label class="switch" title="Show / hide the simulation ground truth">
+            <input type="checkbox" id="truth-toggle" checked><span></span> show
+          </label>
+        </div>
+        <div id="truth-body"></div>
+      </section>
+    </div>
+    <footer class="modal-foot">
+      <span class="elapsed" id="elapsed"></span>
+      <div class="btn-row">
+        <button class="ghost-btn" id="export-png">⤓ Export PNG</button>
+        <button class="ghost-btn" id="export-json">⤓ Export JSON</button>
+        <button class="ghost-btn accent" id="show-diagram">◎ Show on diagram</button>
+        <button class="ghost-btn" id="modal-close">Close</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox"><img alt=""><div class="lightbox-cap"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="vendor/html2canvas.min.js"></script>
+<script src="ieee39_layout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

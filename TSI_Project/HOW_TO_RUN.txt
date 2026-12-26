@@ -1,0 +1,25 @@
+IEEE 39-Bus Transient Stability Predictor - how to run
+=======================================================
+
+Windows 10/11 PC.  Internet is needed only once, for step 2.
+
+1. Install Python 3.12 (64-bit), if it isn't installed yet:
+   https://www.python.org/downloads/release/python-3124/
+   -> "Windows installer (64-bit)".  In the installer, tick "Add python.exe to PATH".
+   (Python 3.12 exactly - the saved model needs it.)
+
+2. Unzip this folder somewhere, e.g. Documents\TSI_Project.
+   (Do not run it from inside the zip - extract it first.)
+   Double-click  setup_ui.bat  and wait until it says "Setup finished" (a few minutes).
+   (Want to retrain the model too?  Use setup_full.bat instead - bigger download.)
+
+3. Double-click  start_ui.bat .
+   After about 20 seconds the browser opens  http://127.0.0.1:8000
+   Keep the black window open while using the app; close it to stop.
+
+Next time, only step 3 is needed (works without internet).
+
+Using the app: choose load level, dispatch and a contingency (or click a line / bus /
+generator on the diagram, or a "Demo scenario"), then press "Run Stability Assessment"
+or Enter.  P = presentation mode, T = light/dark theme.
+More details: ml_tsi\ui\README.md

@@ -1,0 +1,21 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+catboost_info/
+
+# PSS/E temporary output (example scenarios in psse_trajectories/output are kept)
+temp_*
+*.out
+*.snp
+*.outx
+!TSI_Project/psse_trajectories/output/**/*.outx
+TSI_Project/psse_trajectories/queue/
+
+# Local settings / OS / Office
+.mcp.json
+~$*
+Thumbs.db

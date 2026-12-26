@@ -1,0 +1,4 @@
+number,value,datetime_start,datetime_complete,duration,params_balance,params_max_depth,params_max_features,params_min_samples_leaf,params_n_estimators,system_attrs_fixed_params,state
+0,0.9328868155019833,2026-11-21 19:53:31.880077,2026-11-21 19:54:58.794856,0 days 00:01:26.914779,True,,sqrt,1,400,"{'n_estimators': 400, 'max_depth': None, 'min_samples_leaf': 1, 'max_features': 'sqrt', 'balance': True}",COMPLETE
+1,0.9384835718389459,2026-11-21 19:54:58.794856,2026-11-21 19:56:51.955033,0 days 00:01:53.160177,False,,0.2,2,400,,COMPLETE
+2,0.9324252950055156,2026-11-21 19:56:51.955033,2026-11-21 20:02:58.247986,0 days 00:06:06.292953,False,30.0,0.4,5,600,,COMPLETE

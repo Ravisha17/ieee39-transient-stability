@@ -1,0 +1,224 @@
+﻿[21:12:15] 1/9 load data and validate labels
+[21:12:17]    7605 rows; train 6084 / test 1521; 109 leakage columns excluded
+[21:12:17] 2/9 EDA plots and feature sets
+[21:12:18]    feature set raw: 1 numeric + 3 categorical
+[21:12:19]    feature set topo: 146 numeric + 3 categorical
+[21:12:19]    feature set full: 146 numeric + 4 categorical
+[21:12:19] 3/9 screen + 4/9 tune model families (5-fold StratifiedKFold on train)
+[21:12:19] reuse logreg-onehot-raw (cv_macro_f1=0.9249)
+[21:12:19] reuse logreg-onehot-full (cv_macro_f1=0.9363)
+[21:12:19] reuse logreg-target-full (cv_macro_f1=0.9283)
+[21:12:19] reuse logreg-onehot-full-smote (cv_macro_f1=0.9354)
+[21:12:19] reuse rf-onehot-full (cv_macro_f1=0.9385)
+[21:12:19] reuse et-onehot-full (cv_macro_f1=0.9423)
+[21:12:19] reuse hgb-native-full (cv_macro_f1=0.9463)
+[21:12:19] reuse xgb-onehot-full (cv_macro_f1=0.9518)
+[21:12:19] reuse lgbm-onehot-raw (cv_macro_f1=0.9448)
+[21:12:19] reuse lgbm-onehot-full (cv_macro_f1=0.9522)
+[21:12:19] reuse lgbm-ordinal-full (cv_macro_f1=0.9516)
+[21:12:19] reuse lgbm-target-full (cv_macro_f1=0.9498)
+[21:12:19] reuse lgbm-native-full (cv_macro_f1=0.9497)
+[21:12:19] reuse lgbm-onehot-topo (cv_macro_f1=0.9522)
+[21:12:19] reuse lgbm-onehot-full-smote (cv_macro_f1=0.9529)
+[21:12:19] reuse catboost-native-full (cv_macro_f1=0.9497)
+[21:12:19] reuse svm-onehot-full (cv_macro_f1=0.9357)
+[21:12:19] reuse knn-onehot-full (cv_macro_f1=0.9163)
+[21:12:19] reuse chain_lgbm-onehot-full (cv_macro_f1=0.9493)
+[21:12:19] reuse mlp-onehot-full (cv_macro_f1=0.9515)
+[21:12:19] reuse tsireg_lgbm-onehot-full (cv_macro_f1=0.9499)
+[21:12:19] tune lgbm-onehot-full-smote-tuned trials=100
+[lgbm-onehot-full-smote-tuned] stage=tuned cv_macro_f1=0.9537 recall=0.9527 trials=14(+0 pruned) time=15.2 min
+[21:27:34] tune xgb-onehot-full-tuned trials=100
+[xgb-onehot-full-tuned] stage=tuned cv_macro_f1=0.9532 recall=0.9556 trials=16(+1 pruned) time=15.8 min
+[21:43:21] tune tsireg_lgbm-onehot-full-tuned trials=100
+[tsireg_lgbm-onehot-full-tuned] stage=tuned cv_macro_f1=0.9511 recall=0.9551 trials=21(+2 pruned) time=15.8 min
+[21:59:08] 5/9 ensembles and per-target selection
+[21:59:16]    Unstable_G30: vote(lgbm-onehot-full-smote-tuned+xgb-onehot-full-tuned+tsireg_lgbm-onehot-full)  CV F1=0.9267 recall=0.9522
+[21:59:16]    Unstable_G31: vote(lgbm-onehot-full+chain_lgbm-onehot-full+tsireg_lgbm-onehot-full-tuned)  CV F1=0.9566 recall=0.9531
+[21:59:16]    Unstable_G32: xgb-onehot-full  CV F1=0.9545 recall=0.9574
+[21:59:16]    Unstable_G33: stack(xgb-onehot-full-tuned+lgbm-onehot-full+tsireg_lgbm-onehot-full-tuned+chain_lgbm-onehot-full+catboost-native-full)  CV F1=0.9610 recall=0.9565
+[21:59:16]    Unstable_G34: vote(lgbm-onehot-full-smote-tuned+xgb-onehot-full-tuned+tsireg_lgbm-onehot-full)  CV F1=0.9697 recall=0.9717
+[21:59:16]    Unstable_G35: lgbm-ordinal-full  CV F1=0.9626 recall=0.9618
+[21:59:16]    Unstable_G36: vote(lgbm-onehot-full-smote-tuned+xgb-onehot-full-tuned+tsireg_lgbm-onehot-full-tuned)  CV F1=0.9688 recall=0.9676
+[21:59:16]    Unstable_G37: stack(xgb-onehot-full-tuned+lgbm-onehot-full-smote-tuned+tsireg_lgbm-onehot-full-tuned+chain_lgbm-onehot-full+catboost-native-full)  CV F1=0.9447 recall=0.9518
+[21:59:16]    Unstable_G38: xgb-onehot-full-tuned  CV F1=0.9509 recall=0.9565
+[21:59:16]    Unstable_ANY: xgb-onehot-full  CV F1=0.9885 recall=0.9934
+[21:59:16] 6/9 refit every variant on train, score hold-out test
+[21:59:52] test catboost-native-full: macro F1 0.9558 (36s)
+[21:59:59] test chain_lgbm-onehot-full: macro F1 0.9464 (8s)
+[22:01:21] test et-onehot-full: macro F1 0.9455 (81s)
+[22:02:34] test hgb-native-full: macro F1 0.9492 (73s)
+[22:02:42] test knn-onehot-full: macro F1 0.9070 (8s)
+[22:02:52] test lgbm-native-full: macro F1 0.9533 (9s)
+[22:03:16] test lgbm-onehot-full-smote-tuned: macro F1 0.9594 (25s)
+[22:03:42] test lgbm-onehot-full-smote: macro F1 0.9572 (25s)
+[22:03:52] test lgbm-onehot-full: macro F1 0.9565 (10s)
+[22:03:55] test lgbm-onehot-raw: macro F1 0.9491 (3s)
+[22:04:01] test lgbm-onehot-topo: macro F1 0.9551 (6s)
+[22:04:11] test lgbm-ordinal-full: macro F1 0.9568 (9s)
+python : c:\Users\Hp\Documents\7 sem\Data 
+analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: FutureWarning: `TargetEncoder.shuffle` 
+and `TargetEncoder.random_state` are deprecated in version 1.9 and will be removed in version 1.11. Pass a 
+cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+At line:1 char:302
++ ... tch {} } }; python run_pipeline.py --reuse --n-jobs 4 *> results\pipe ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (c:\Users\Hp\Doc...aviour instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+[22:04:20] test lgbm-target-full: macro F1 0.9547 (10s)
+[22:04:33] test logreg-onehot-full-smote: macro F1 0.9328 (13s)
+[22:04:42] test logreg-onehot-full: macro F1 0.9371 (9s)
+[22:04:44] test logreg-onehot-raw: macro F1 0.9236 (2s)
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+c:\Users\Hp\Documents\7 sem\Data analytics\.venv\Lib\site-packages\sklearn\preprocessing\_target_encoder.py:342: 
+FutureWarning: `TargetEncoder.shuffle` and `TargetEncoder.random_state` are deprecated in version 1.9 and will be 
+removed in version 1.11. Pass a cross-validation generator as `cv` argument to specify the shuffling behaviour instead.
+  warnings.warn(
+[22:04:51] test logreg-target-full: macro F1 0.9288 (7s)
+[22:05:52] test mlp-onehot-full: macro F1 0.9477 (61s)
+[22:06:40] test rf-onehot-full: macro F1 0.9406 (48s)
+[22:06:52] test svm-onehot-full: macro F1 0.9310 (13s)
+[22:07:08] test tsireg_lgbm-onehot-full-tuned: macro F1 0.9570 (16s)
+[22:07:24] test tsireg_lgbm-onehot-full: macro F1 0.9546 (16s)
+[22:07:37] test xgb-onehot-full-tuned: macro F1 0.9570 (13s)
+[22:07:59] test xgb-onehot-full: macro F1 0.9562 (21s)
+[22:08:11]    saved C:\Users\Hp\Documents\7 sem\Data analytics\ml_tsi\models\final_model.joblib
+[22:08:11] 7/9 final model on hold-out test
+[22:08:35]    test macro F1 0.9559; leakage audit {'used_input_columns': ['LoadLevel', 'DispatchCategory', 'ContingencyType', 'ContingencyLocation'], 'feature_name_overlap': [], 'permutation_invariant': True, 'n_engineered_features': 150}
+[22:08:43] 8/9 GroupKFold(location) and leave-one-LoadLevel-out checks
+[22:11:25] GroupKFold(location): catboost-native-full (162s)
+[22:11:51] GroupKFold(location): chain_lgbm-onehot-full (26s)
+[22:12:31] GroupKFold(location): lgbm-onehot-full (40s)
+[22:14:12] GroupKFold(location): lgbm-onehot-full-smote-tuned (101s)
+[22:14:23] GroupKFold(location): lgbm-onehot-raw (11s)
+[22:14:47] GroupKFold(location): lgbm-onehot-topo (24s)
+[22:15:22] GroupKFold(location): lgbm-ordinal-full (35s)
+[22:16:26] GroupKFold(location): tsireg_lgbm-onehot-full (64s)
+[22:17:31] GroupKFold(location): tsireg_lgbm-onehot-full-tuned (64s)
+[22:19:01] GroupKFold(location): xgb-onehot-full (90s)
+[22:19:53] GroupKFold(location): xgb-onehot-full-tuned (52s)
+[22:24:53] Leave-one-LoadLevel-out: catboost-native-full (298s)
+[22:25:31] Leave-one-LoadLevel-out: chain_lgbm-onehot-full (38s)
+[22:26:44] Leave-one-LoadLevel-out: lgbm-onehot-full (73s)
+[22:29:48] Leave-one-LoadLevel-out: lgbm-onehot-full-smote-tuned (184s)
+[22:30:09] Leave-one-LoadLevel-out: lgbm-onehot-raw (21s)
+[22:30:53] Leave-one-LoadLevel-out: lgbm-onehot-topo (44s)
+[22:32:00] Leave-one-LoadLevel-out: lgbm-ordinal-full (67s)
+[22:34:10] Leave-one-LoadLevel-out: tsireg_lgbm-onehot-full (130s)
+[22:36:08] Leave-one-LoadLevel-out: tsireg_lgbm-onehot-full-tuned (118s)
+[22:38:59] Leave-one-LoadLevel-out: xgb-onehot-full (171s)
+[22:40:35] Leave-one-LoadLevel-out: xgb-onehot-full-tuned (96s)
+[22:40:36] 9/9 SHAP and report
+C:\Users\Hp\Documents\7 sem\Data analytics\ml_tsi\tsi_ml\report.py:250: FutureWarning: The NumPy global RNG was seeded 
+by calling `np.random.seed`. In a future version this function will no longer use the global RNG. Pass `rng` 
+explicitly to opt-in to the new behaviour and silence this warning.
+  shap.summary_plot(v, Xt, max_display=15, show=False, plot_size=(8, 5.5))
+
+================ LEADERBOARD (macro over G30-G38) ================
+                        model  stage  cv_macro_f1  cv_macro_recall  test_macro_f1  test_macro_recall  trials
+ lgbm-onehot-full-smote-tuned  tuned       0.9537           0.9527         0.9594             0.9494      14
+        xgb-onehot-full-tuned  tuned       0.9532           0.9556         0.9570             0.9516      16
+       lgbm-onehot-full-smote screen       0.9529           0.9503         0.9572             0.9436       4
+             lgbm-onehot-topo screen       0.9522           0.9491         0.9551             0.9425       5
+             lgbm-onehot-full screen       0.9522           0.9527         0.9565             0.9474       6
+              xgb-onehot-full screen       0.9518           0.9554         0.9562             0.9514       7
+            lgbm-ordinal-full screen       0.9516           0.9510         0.9568             0.9468       4
+              mlp-onehot-full screen       0.9515           0.9507         0.9477             0.9198       1
+tsireg_lgbm-onehot-full-tuned  tuned       0.9511           0.9551         0.9570             0.9528      21
+      tsireg_lgbm-onehot-full screen       0.9499           0.9542         0.9546             0.9481      12
+             lgbm-target-full screen       0.9498           0.9611         0.9547             0.9572       4
+             lgbm-native-full screen       0.9497           0.9515         0.9533             0.9453       4
+         catboost-native-full screen       0.9497           0.9493         0.9558             0.9461       4
+       chain_lgbm-onehot-full screen       0.9493           0.9461         0.9464             0.9333      17
+              hgb-native-full screen       0.9463           0.9519         0.9492             0.9424       2
+              lgbm-onehot-raw screen       0.9448           0.9463         0.9491             0.9424       3
+               et-onehot-full screen       0.9423           0.9435         0.9455             0.9380       2
+               rf-onehot-full screen       0.9385           0.9445         0.9406             0.9395       3
+           logreg-onehot-full screen       0.9363           0.9434         0.9371             0.9389       8
+              svm-onehot-full screen       0.9357           0.9269         0.9310             0.9071       3
+     logreg-onehot-full-smote screen       0.9354           0.9477         0.9328             0.9401       8
+           logreg-target-full screen       0.9283           0.9402         0.9288             0.9371       8
+            logreg-onehot-raw screen       0.9249           0.9345         0.9236             0.9290       6
+              knn-onehot-full screen       0.9163           0.9034         0.9070             0.8747      11
+
+================ FINAL MODEL - HOLD-OUT TEST ================
+          target     F1  recall  precision  ROC-AUC  PR-AUC    MCC  bal.acc       thr   TN FP FN   TP
+             G30 0.9116  0.9322     0.8919   0.9958  0.9717 0.9000   0.9587  0.541265 1324 20 12  165
+             G31 0.9528  0.9380     0.9680   0.9969  0.9903 0.9372   0.9637  0.568209 1122 12 24  363
+             G32 0.9596  0.9556     0.9636   0.9980  0.9942 0.9471   0.9722  0.580619 1148 13 16  344
+             G33 0.9639  0.9489     0.9794   0.9986  0.9967 0.9493   0.9702  0.517954 1062  9 23  427
+             G34 0.9760  0.9699     0.9821   0.9989  0.9981 0.9619   0.9797  0.563069  946 10 17  548
+             G35 0.9644  0.9592     0.9696   0.9979  0.9950 0.9488   0.9730  0.580164 1041 14 19  447
+             G36 0.9706  0.9629     0.9785   0.9984  0.9972 0.9535   0.9752  0.574173  943 12 21  545
+             G37 0.9522  0.9472     0.9573   0.9982  0.9922 0.9413   0.9687  0.451951 1225 12 15  269
+             G38 0.9522  0.9365     0.9686   0.9981  0.9942 0.9379   0.9635  0.588075 1148 11 23  339
+             ANY 0.9868  0.9931     0.9806   0.9941  0.9946 0.9598   0.9766       0.5  482 20  7 1012
+**macro G30-38** 0.9559  0.9500     0.9621   0.9979  0.9922 0.9419   0.9694                          
+Unstable_G39: constant 0 -> correct on all test rows: True
+Leakage audit: {'used_input_columns': ['LoadLevel', 'DispatchCategory', 'ContingencyType', 'ContingencyLocation'], 'feature_name_overlap': [], 'permutation_invariant': True, 'n_engineered_features': 150}
+Runtime: 88.7 min

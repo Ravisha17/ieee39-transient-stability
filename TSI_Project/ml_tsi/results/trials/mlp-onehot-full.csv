@@ -1,0 +1,2 @@
+number,value,datetime_start,datetime_complete,duration,params_aux_weight,params_dropout,params_epochs,params_hidden,params_lr,params_n_layers,params_pos_weight,params_weight_decay,system_attrs_fixed_params,state
+0,0.951452941702173,2026-11-21 20:55:18.438741,2026-11-21 20:59:58.917166,0 days 00:04:40.478425,0.3,0.1,120,256,0.003,2,True,0.0001,"{'hidden': 256, 'n_layers': 2, 'dropout': 0.1, 'lr': 0.003, 'weight_decay': 0.0001, 'epochs': 120, 'aux_weight': 0.3, 'pos_weight': True}",COMPLETE

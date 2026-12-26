@@ -1,0 +1,65 @@
+# Configuration for the IEEE-39 transient-stability pipeline (paths relative to this file)
+seed: 42
+data_path: "../IEEE (1).csv"
+n_jobs: 6                      # thread budget: this many single-threaded fits run concurrently (6-core CPU)
+
+paths:
+  results: results
+  models: models
+  plots: plots
+  report: report.md
+
+split:
+  test_size: 0.2               # stratified on Unstable_ANY, random_state = seed
+cv:
+  n_splits: 5                  # StratifiedKFold on Unstable_ANY (train split only)
+
+# Stage 1 - screen every family / encoding / feature-set variant with a small Optuna budget
+# Budget for a ~3 h run on a 6-core CPU: ~30 trials per FAMILY (split across a family's variants),
+# with timeout_min caps so slow families (hgb ~5 min/trial, catboost ~2.7, rf/et ~1.8) stop early.
+screen:
+  - {family: logreg,      encoding: onehot,  feature_set: raw,  trials: 6,  timeout_min: 1.5}
+  - {family: logreg,      encoding: onehot,  feature_set: full, trials: 8,  timeout_min: 2}
+  - {family: logreg,      encoding: target,  feature_set: full, trials: 8,  timeout_min: 2}
+  - {family: logreg,      encoding: onehot,  feature_set: full, trials: 8,  timeout_min: 3, smote: true}
+  - {family: rf,          encoding: onehot,  feature_set: full, trials: 30, timeout_min: 5}
+  - {family: et,          encoding: onehot,  feature_set: full, trials: 30, timeout_min: 5}
+  - {family: hgb,         encoding: native,  feature_set: full, trials: 30, timeout_min: 6}
+  - {family: xgb,         encoding: onehot,  feature_set: full, trials: 30, timeout_min: 6}
+  - {family: lgbm,        encoding: onehot,  feature_set: raw,  trials: 3,  timeout_min: 1}
+  - {family: lgbm,        encoding: onehot,  feature_set: full, trials: 6,  timeout_min: 3}
+  - {family: lgbm,        encoding: ordinal, feature_set: full, trials: 4,  timeout_min: 3}
+  - {family: lgbm,        encoding: target,  feature_set: full, trials: 4,  timeout_min: 3}
+  - {family: lgbm,        encoding: native,  feature_set: full, trials: 4,  timeout_min: 3}
+  - {family: lgbm,        encoding: onehot,  feature_set: topo, trials: 5,  timeout_min: 3}
+  - {family: lgbm,        encoding: onehot,  feature_set: full, trials: 4,  timeout_min: 4, smote: true}
+  - {family: catboost,    encoding: native,  feature_set: full, trials: 30, timeout_min: 6}
+  - {family: svm,         encoding: onehot,  feature_set: full, trials: 30, timeout_min: 4}
+  - {family: knn,         encoding: onehot,  feature_set: full, trials: 30, timeout_min: 3}
+  - {family: chain_lgbm,  encoding: onehot,  feature_set: full, trials: 30, timeout_min: 4}
+  - {family: mlp,         encoding: onehot,  feature_set: full, trials: 30, timeout_min: 4}
+  - {family: tsireg_lgbm, encoding: onehot,  feature_set: full, trials: 30, timeout_min: 4}
+
+# Stage 2 - re-tune the best variant of the top-k families (warm-started from stage 1)
+tune:
+  top_k: 3
+  trials: 100
+  timeout_min: 15              # per family cap (keeps the whole run ~3 h)
+
+ensemble:
+  vote_top_k: 3
+  stack_top_k: 5
+
+selection:
+  f1_tie_tolerance: 0.002      # candidates within this CV-F1 of the best count as tied
+  recall_preference: 0.95      # among tied candidates prefer one with recall >= this
+  # Screened and shown on the leaderboard, but never tuned, never final-model members and not used in
+  # robustness checks: their OOF refits dominate the run time (mlp ~3 min/trial, hgb ~5 min/trial).
+  exclude_families: [mlp, hgb]
+
+robustness:
+  group_kfold_splits: 5        # GroupKFold by ContingencyLocation (unseen locations)
+  leave_one_load_level_out: true
+
+shap:
+  max_samples: 800

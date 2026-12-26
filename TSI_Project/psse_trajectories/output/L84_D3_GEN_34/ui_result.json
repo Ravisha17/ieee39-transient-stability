@@ -1,0 +1,333 @@
+{
+ "scenario": {
+  "LoadLevel": 84.0,
+  "simulated_level": false,
+  "DispatchCategory": "D3",
+  "ContingencyType": "GEN_TRIP",
+  "ContingencyLocation": "GEN_34",
+  "TotalLoadMW": 3234.3,
+  "type_label": "Generator trip",
+  "location_label": "Generator G34",
+  "description": "Sudden loss of one generating unit"
+ },
+ "generators": [
+  {
+   "gen": "G30",
+   "bus": 30,
+   "probability": 0.0,
+   "flag": 0,
+   "threshold": 0.5413,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G31",
+   "bus": 31,
+   "probability": 0.0002,
+   "flag": 0,
+   "threshold": 0.5682,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G32",
+   "bus": 32,
+   "probability": 0.0,
+   "flag": 0,
+   "threshold": 0.5806,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G33",
+   "bus": 33,
+   "probability": 0.0005,
+   "flag": 0,
+   "threshold": 0.518,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G34",
+   "bus": 34,
+   "probability": 0.0919,
+   "flag": 0,
+   "threshold": 0.5631,
+   "reference": false,
+   "tripped": true,
+   "trip_reason": "unit tripped",
+   "in_service": false,
+   "effective_flag": 0,
+   "status": "TRIPPED",
+   "level": "tripped"
+  },
+  {
+   "gen": "G35",
+   "bus": 35,
+   "probability": 0.0,
+   "flag": 0,
+   "threshold": 0.5802,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G36",
+   "bus": 36,
+   "probability": 0.0002,
+   "flag": 0,
+   "threshold": 0.5742,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G37",
+   "bus": 37,
+   "probability": 0.0003,
+   "flag": 0,
+   "threshold": 0.452,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G38",
+   "bus": 38,
+   "probability": 0.0,
+   "flag": 0,
+   "threshold": 0.5881,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G39",
+   "bus": 39,
+   "probability": 0.0,
+   "flag": 0,
+   "threshold": null,
+   "reference": true,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  }
+ ],
+ "system": {
+  "probability": 0.0005,
+  "flag": 0,
+  "threshold": 0.5,
+  "status": "STABLE",
+  "level": "stable",
+  "n_unstable": 0,
+  "n_modelled": 8,
+  "excluded": [
+   "G34"
+  ],
+  "excluded_reason": {
+   "G34": "unit tripped"
+  },
+  "basis": "in-service generators",
+  "raw": {
+   "probability": 0.0816,
+   "flag": 0,
+   "n_unstable": 0
+  }
+ },
+ "margin": 0.15,
+ "affected": {
+  "kind": "GEN",
+  "buses": [],
+  "loads": [],
+  "lines": [],
+  "line_ids": [],
+  "generators": [
+   "G34"
+  ],
+  "islanded_buses": [],
+  "islanded_generators": []
+ },
+ "ground_truth": {
+  "available": false,
+  "reason": "not_simulated",
+  "neighbours": [
+   {
+    "LoadLevel": 80.0,
+    "scenario_id": 467,
+    "generators": [
+     {
+      "gen": "G30",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 96.15
+     },
+     {
+      "gen": "G31",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 70.36
+     },
+     {
+      "gen": "G32",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 78.06
+     },
+     {
+      "gen": "G33",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 73.65
+     },
+     {
+      "gen": "G34",
+      "unstable": 0,
+      "tripped": true,
+      "tsi": 15.08
+     },
+     {
+      "gen": "G35",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 75.79
+     },
+     {
+      "gen": "G36",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 79.51
+     },
+     {
+      "gen": "G37",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 77.29
+     },
+     {
+      "gen": "G38",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 76.47
+     },
+     {
+      "gen": "G39",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 100.0
+     }
+    ],
+    "any_unstable": 0,
+    "n_unstable": 0
+   },
+   {
+    "LoadLevel": 85.0,
+    "scenario_id": 1312,
+    "generators": [
+     {
+      "gen": "G30",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 96.5
+     },
+     {
+      "gen": "G31",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 71.36
+     },
+     {
+      "gen": "G32",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 77.51
+     },
+     {
+      "gen": "G33",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 72.88
+     },
+     {
+      "gen": "G34",
+      "unstable": 0,
+      "tripped": true,
+      "tsi": 13.26
+     },
+     {
+      "gen": "G35",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 74.99
+     },
+     {
+      "gen": "G36",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 78.62
+     },
+     {
+      "gen": "G37",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 76.25
+     },
+     {
+      "gen": "G38",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 75.25
+     },
+     {
+      "gen": "G39",
+      "unstable": 0,
+      "tripped": false,
+      "tsi": 100.0
+     }
+    ],
+    "any_unstable": 0,
+    "n_unstable": 0
+   }
+  ],
+  "note": "No simulation exists at 84 % load - showing the nearest simulated load levels"
+ },
+ "elapsed_ms": 1702.3
+}

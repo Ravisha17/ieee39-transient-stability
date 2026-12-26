@@ -1,0 +1,93 @@
+{
+ "scenario": {
+  "LoadLevel": 100.0,
+  "DispatchCategory": "D1",
+  "ContingencyLocation": "LINE_16_19_1",
+  "contingency": "LINE"
+ },
+ "timing": {
+  "fault_time": 1.0,
+  "clear_time": 1.3,
+  "final_time": 5.0,
+  "tsi_window": [
+   1.0,
+   5.0
+  ]
+ },
+ "pre_contingency_pg": {
+  "Pg30": 250.0,
+  "Pg31": 677.4317,
+  "Pg32": 650.0,
+  "Pg33": 632.0,
+  "Pg34": 508.0,
+  "Pg35": 650.0001,
+  "Pg36": 560.0001,
+  "Pg37": 540.0001,
+  "Pg38": 829.9998,
+  "Pg39": 1000.0
+ },
+ "generators": {
+  "G30": {
+   "max_angle": 127.1427,
+   "tsi": 47.8006,
+   "unstable": 0,
+   "angle_initial": 4.8859
+  },
+  "G31": {
+   "max_angle": 6322.9185,
+   "tsi": -89.2263,
+   "unstable": 1,
+   "angle_initial": 50.6137
+  },
+  "G32": {
+   "max_angle": 6312.0816,
+   "tsi": -89.2088,
+   "unstable": 1,
+   "angle_initial": 48.0535
+  },
+  "G33": {
+   "max_angle": 2535.8745,
+   "tsi": -75.137,
+   "unstable": 1,
+   "angle_initial": 53.6317
+  },
+  "G34": {
+   "max_angle": 2520.2378,
+   "tsi": -75.0021,
+   "unstable": 1,
+   "angle_initial": 53.4337
+  },
+  "G35": {
+   "max_angle": 4487.6436,
+   "tsi": -85.1474,
+   "unstable": 1,
+   "angle_initial": 49.8885
+  },
+  "G36": {
+   "max_angle": 4484.116,
+   "tsi": -85.1366,
+   "unstable": 1,
+   "angle_initial": 49.3962
+  },
+  "G37": {
+   "max_angle": 6952.2408,
+   "tsi": -90.1535,
+   "unstable": 1,
+   "angle_initial": 55.7155
+  },
+  "G38": {
+   "max_angle": 6143.4707,
+   "tsi": -88.929,
+   "unstable": 1,
+   "angle_initial": 60.2754
+  },
+  "G39": {
+   "max_angle": 0.0,
+   "tsi": 100.0,
+   "unstable": 0,
+   "angle_initial": 0.0
+  }
+ },
+ "outx": "L100_D1_LINE_16_19_1.outx",
+ "seconds": 0.5
+}

@@ -1,0 +1,271 @@
+{
+ "scenario": {
+  "LoadLevel": 120.0,
+  "simulated_level": true,
+  "DispatchCategory": "D2",
+  "ContingencyType": "GEN_TRIP",
+  "ContingencyLocation": "GEN_32",
+  "TotalLoadMW": 4620.5,
+  "type_label": "Generator trip",
+  "location_label": "Generator G32",
+  "description": "Sudden loss of one generating unit"
+ },
+ "generators": [
+  {
+   "gen": "G30",
+   "bus": 30,
+   "probability": 0.0005,
+   "flag": 0,
+   "threshold": 0.5413,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G31",
+   "bus": 31,
+   "probability": 0.0002,
+   "flag": 0,
+   "threshold": 0.5682,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G32",
+   "bus": 32,
+   "probability": 0.9843,
+   "flag": 1,
+   "threshold": 0.5806,
+   "reference": false,
+   "tripped": true,
+   "trip_reason": "unit tripped",
+   "in_service": false,
+   "effective_flag": 0,
+   "status": "TRIPPED",
+   "level": "tripped"
+  },
+  {
+   "gen": "G33",
+   "bus": 33,
+   "probability": 0.0045,
+   "flag": 0,
+   "threshold": 0.518,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G34",
+   "bus": 34,
+   "probability": 0.0071,
+   "flag": 0,
+   "threshold": 0.5631,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G35",
+   "bus": 35,
+   "probability": 0.0003,
+   "flag": 0,
+   "threshold": 0.5802,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G36",
+   "bus": 36,
+   "probability": 0.0011,
+   "flag": 0,
+   "threshold": 0.5742,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G37",
+   "bus": 37,
+   "probability": 0.0071,
+   "flag": 0,
+   "threshold": 0.452,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G38",
+   "bus": 38,
+   "probability": 0.0016,
+   "flag": 0,
+   "threshold": 0.5881,
+   "reference": false,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  },
+  {
+   "gen": "G39",
+   "bus": 39,
+   "probability": 0.0,
+   "flag": 0,
+   "threshold": null,
+   "reference": true,
+   "tripped": false,
+   "trip_reason": null,
+   "in_service": true,
+   "effective_flag": 0,
+   "status": "STABLE",
+   "level": "stable"
+  }
+ ],
+ "system": {
+  "probability": 0.0079,
+  "flag": 0,
+  "threshold": 0.5,
+  "status": "STABLE",
+  "level": "stable",
+  "n_unstable": 0,
+  "n_modelled": 8,
+  "excluded": [
+   "G32"
+  ],
+  "excluded_reason": {
+   "G32": "unit tripped"
+  },
+  "basis": "in-service generators",
+  "raw": {
+   "probability": 0.9039,
+   "flag": 1,
+   "n_unstable": 1
+  }
+ },
+ "margin": 0.15,
+ "affected": {
+  "kind": "GEN",
+  "buses": [],
+  "loads": [],
+  "lines": [],
+  "line_ids": [],
+  "generators": [
+   "G32"
+  ],
+  "islanded_buses": [],
+  "islanded_generators": []
+ },
+ "ground_truth": {
+  "available": true,
+  "scenario_id": 7056,
+  "generators": [
+   {
+    "gen": "G30",
+    "unstable": 0,
+    "tsi": 91.7,
+    "match": true,
+    "tripped": false
+   },
+   {
+    "gen": "G31",
+    "unstable": 0,
+    "tsi": 76.57,
+    "match": true,
+    "tripped": false
+   },
+   {
+    "gen": "G32",
+    "unstable": 1,
+    "tsi": -8.99,
+    "match": null,
+    "tripped": true
+   },
+   {
+    "gen": "G33",
+    "unstable": 0,
+    "tsi": 67.92,
+    "match": true,
+    "tripped": false
+   },
+   {
+    "gen": "G34",
+    "unstable": 0,
+    "tsi": 63.95,
+    "match": true,
+    "tripped": false
+   },
+   {
+    "gen": "G35",
+    "unstable": 0,
+    "tsi": 69.63,
+    "match": true,
+    "tripped": false
+   },
+   {
+    "gen": "G36",
+    "unstable": 0,
+    "tsi": 70.54,
+    "match": true,
+    "tripped": false
+   },
+   {
+    "gen": "G37",
+    "unstable": 0,
+    "tsi": 69.18,
+    "match": true,
+    "tripped": false
+   },
+   {
+    "gen": "G38",
+    "unstable": 0,
+    "tsi": 66.65,
+    "match": true,
+    "tripped": false
+   },
+   {
+    "gen": "G39",
+    "unstable": 0,
+    "tsi": 100.0,
+    "match": true,
+    "tripped": false
+   }
+  ],
+  "any_unstable": 0,
+  "system_match": true,
+  "n_match": 8,
+  "n_total": 8,
+  "note": "Simulation ground truth (from dataset): unstable when TSI < 0; tripped units are out of service and not compared"
+ },
+ "elapsed_ms": 903.7
+}
